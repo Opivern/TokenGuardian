@@ -472,10 +472,10 @@ class SecureTOTPManagerGUI(QMainWindow):
             '</ul>'
             '<hr>'
             '<p>协议：核心 MIT 开源，GUI 部分 LGPL 协议</p>'
-            '<p>源码：<a href="https://github.com/Hellohistory/'
-            'OpenPrepTools">GitHub</a> 或 '
-            '<a href="https://gitee.com/Hellohistory/'
-            'OpenPrepTools">Gitee</a></p>'
+            '<p>源码：<a href="https://github.com/Opivern/'
+            'TokenGuardian">GitHub</a> 或 '
+            '<a href="https://github.com/Opivern/'
+            'Index">Opivern 项目索引</a></p>'
         )
         msg = QMessageBox(self)
         msg.setWindowTitle("关于 TokenGuardian")

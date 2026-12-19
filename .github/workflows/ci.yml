@@ -1,0 +1,22 @@
+name: 核心算法测试
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+      - name: 语法编译检查
+        run: python -m compileall -q token_guardian tests
+      - name: 运行 OTP 核心测试
+        run: python -m unittest discover -s tests -v

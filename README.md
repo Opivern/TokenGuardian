@@ -1,51 +1,62 @@
-#### 本工具是一个基于 PySide6 的桌面应用程序，专门用于生成2FA验证码  
-  
-#### 有时候我们会需要使用到基于时间的2FA验证码，通常情况下是使用谷歌，电脑上也有基于网页版的工具，但是我不太放心使用，因此这个基于Python的小工具就诞生了！
-## 界面展示  
+# TokenGuardian · 离线 2FA 验证器
 
-![软件运行界面](image/离线2FA验证工具运行界面.png)  
+基于 PySide6 的 Windows 桌面应用，用于离线生成 TOTP / HOTP 两步验证码。所有密钥都使用主密码派生的密钥加密后保存在本地 SQLite 数据库中，不依赖联网或云端账户。
 
-## 源代码与二次开发  
+## 功能特点
 
-如你有兴趣对本工具进行二次开发，请先阅读 LICENSE 文件，遵守相关协议。本项目的核心逻辑位于 `totp_hotp_core.py` 文件中，已进行封装，二次开发时请重点关注此部分。 
+- **TOTP / HOTP**：支持基于时间（默认 30 秒）和基于计数器两种一次性密码算法。
+- **本地加密存储**：主密码通过 PBKDF2 派生密钥，密钥数据使用对称加密保存到 `secure_totp_secrets.db`。
+- **完全离线**：不联网、不上传密钥。
+- **多版本 Windows 支持**：发布工作流同时提供 Windows 7（Python 3.8）与 Windows 10/11（Python 3.11）构建。
 
-## 自行编译教程
+> 主密码无法找回，请务必牢记；忘记主密码将无法解密已保存的 2FA 密钥。
 
-本项目采用`nuitka`进行打包，打包指令如下：
+## 环境要求
 
-```angular2html
-nuitka --standalone --mingw64 --output-dir=dist --enable-plugin=pyside6 --windows-console-mode=disable --windows-icon-from-ico=icon.ico 2fa_tool_gui.py
+- Python 3.8 及以上
+- 依赖：`PySide6`、`cryptography`（见 `requirements.txt`）
+
+## 安装与运行
+
+```bash
+pip install -r requirements.txt
+python -m token_guardian.main
 ```
 
-## 项目链接  
+启动后按提示输入主密码即可进入管理器。
 
-- [GitHub 地址：https://github.com/Hellohistory/OpenPrepTools](https://github.com/Hellohistory/OpenPrepTools)  
-- [Gitee 地址：https://gitee.com/Hellohistory/OpenPrepTools](https://gitee.com/Hellohistory/OpenPrepTools)  
+## 项目结构
 
-## [技术原理说明：TOTP 算法与实现解析](TechnicalPrinciples/TOTP%20算法与实现解析.md)
+| 路径 | 说明 |
+|---|---|
+| `token_guardian/core/otp.py` | TOTP / HOTP 算法实现 |
+| `token_guardian/core/storage.py` | 主密码加密与秘密存储 |
+| `token_guardian/gui/main_window.py` | 图形界面 |
+| `token_guardian/main.py` | 程序入口 |
+| `docs/` | TOTP / HOTP 算法与实现说明 |
 
-## [技术原理说明：HOTP 算法与实现解析](TechnicalPrinciples/HOTP%20算法与实现解析.md)
+算法原理文档：
 
-## 更新日志
-### 1.1 0010_20250426.zip
-1.更新GUI，修复异常GUI显示
-2.GUI从PyQt5修改为PySide6
-3.补全requirements.txt
-#### 下载地址
-[蓝奏云：https://xmy521.lanzn.com/idyJf2uih42j](https://xmy521.lanzn.com/idyJf2uih42j)
+- [TOTP 算法与实现解析](docs/TOTP%20算法与实现解析.md)
+- [HOTP 算法与实现解析](docs/HOTP%20算法与实现解析.md)
 
-### 1.2 
-1.更新并支持HOTP算法
-#### 下载地址
-[蓝奏云：https://xmy521.lanzn.com/iqCCY2uor3ah](https://xmy521.lanzn.com/iqCCY2uor3ah)
-[百度网盘：https://pan.baidu.com/s/1zjPaeLrN2mvRLHvY2NA6nQ?pwd=8pvq](https://pan.baidu.com/s/1zjPaeLrN2mvRLHvY2NA6nQ?pwd=8pvq)
+## 自行打包
 
-## 最后说明  
+发布工作流 `.github/workflows/release.yml` 使用 PyInstaller 分别构建：
 
-此密码无法恢复，无法找回，请务必牢记！！！！！！
+- Windows 7：Python 3.8 + PySide6
+- Windows 10/11：Python 3.11 + PySide6
 
-## 最新版本下载地址
+```bash
+pip install pyinstaller -r requirements.txt
+pyinstaller --name TokenGuardian --onefile --windowed --icon="token_guardian/icon.ico" --add-data="assets;assets" token_guardian/main.py
+```
 
-[百度网盘：https://pan.baidu.com/s/1zjPaeLrN2mvRLHvY2NA6nQ?pwd=8pvq](https://pan.baidu.com/s/1zjPaeLrN2mvRLHvY2NA6nQ?pwd=8pvq)
+## 许可证
 
-[蓝奏云：https://xmy521.lanzn.com/iqCCY2uor3ah](https://xmy521.lanzn.com/iqCCY2uor3ah)
+详见 [LICENSE](LICENSE)。
+
+## 相关链接
+
+- 本仓库：<https://github.com/Opivern/TokenGuardian>
+- [Opivern 项目索引](https://github.com/Opivern/Index)
